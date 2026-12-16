@@ -1,0 +1,40 @@
+# Signal Desk — open items (the one to-do list)
+
+**Why this file exists (Tony, 12/2):** chats don't remember each other, and items were getting lost (the Nov 21 Fix List text, the unuploaded test results). From now on, anything "to do later" goes here **before the chat ends** — not only in a chat or a calendar note.
+
+**Rules for every Claude session:** (1) open this file first, then `PLAYBOOK.md` §15 and `backtest/rule-register.md`; (2) at the end of the session, update this file: tick what's done, add anything new with a date; (3) if this file can't be uploaded (Mac off, GitHub signed out), say so plainly and put the update on the calendar.
+
+_Last updated: 2026-12-02 (mid-point check)._
+
+## Waiting on Tony
+| Item | Since | Notes |
+| --- | --- | --- |
+| Decide: make the repo private? | 11/21 | Free GitHub Pages doesn't serve private repos → the app would go offline. Options: GitHub Pro ($4/mo), or move the app to Netlify (free, private repo OK; the beta plan uses Netlify anyway). Thinking it over. |
+| Fidelity: is a 0.001-share LLY sliver still there? | 12/2 | Trades row #1 shows it open. If it's there, sell it; then close the row. |
+| Rebuild the "What's Working" tab | 12/2 | Shows 0 scans. Extensions → Apps Script → run `buildWhatsWorking`. |
+| Use stop-market (stop loss) orders, not stop-limit | 11/20 | Fidelity's stop-limit didn't fill on LLY. Check every open stop order's type and share count. |
+
+## Claude — next sessions
+| Item | When |
+| --- | --- |
+| Research #1: trend-following on SPY itself (10-month / 200-day) and dual momentum (US / international / bonds) — lock rules first | next research session |
+| Research #2–7 in order: low-volatility stocks · short-term mean reversion · 60-day earnings drift · regime study · pattern-mining · adding to winners (see `backtest/research-nov2026/RESEARCH-ROADMAP.md`) | after #1 |
+| Keep the test counter in the rule register; raise the bar as it grows | every test |
+| Upload the Nov 21–23 test scripts (`run_*.py`) to the repo, without the contact e-mail | when convenient |
+
+## Decide at the Jan 29, 2027 review (next version)
+1. Stop rule: switch A2 trail → **original stop** (Round 8 s1; mid-point shadow check in `backtest/live-test-midpoint.md`).
+2. Remove: 24-hour rule · +20% "take some profit" prompt (hurts) · 7.5% loss rule (redundant). Keep the Stage 4 exit.
+3. EPS ≥ 25% and the 14-day earnings block: not proven → information only or ranking inputs.
+4. Breakouts' role: the weakest part of the system → watchlist / information, or keep with smaller positions? Earnings gaps: strongest per trade but failed the 2026 holdout → track live, info only.
+5. Sizing in the app to match the backtests (1% risk, 20% cap, position count); eligibility ≥ $5 and ≥ $20M/day.
+6. Watchlist going stale; IBD 50 / Finviz picks test.
+7. Nightly scanner: decide what it scans for after items 1–4 (a breakout-only scanner would automate the weak link).
+8. App fixes in the register's "App fixes" table (results board, tap to reopen, already-trimmed detection, estimated earnings dates, ACTION wording).
+9. Then: build → new live test → 3-person private beta (Netlify, keys server-side).
+
+## Done (recent)
+- 12/02: mid-point check (`backtest/live-test-midpoint.md`) · this file created.
+- 12/16: Nov 21–23 reports, mid-point check and this file uploaded to GitHub (`backtest/research-nov2026/`). The 12/2 rule register + Playbook edits were never saved; they are redone separately.
+- Fix List statuses F27, F70, F72, F80, F97: already filled in the sheet (checked 12/2).
+- 11/20: LLY closed in both accounts by the stop (+1.70R / +2.11R on the second halves).
