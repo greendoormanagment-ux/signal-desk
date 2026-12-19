@@ -4,7 +4,7 @@
 
 **Open first:** `OPEN-ITEMS.md` (the one to-do list). **Review checklist:** every session and review (Nov 16, 23, 30 · Dec 1 · Jan 29) starts by opening this table. Any ⬜ row without a date gets one; nothing stays unscheduled. New fixes from reviews are added here the same day.
 
-**Test counter (Playbook §0):** 16 strategy families tested 11/21–11/23 (report folder `backtest/research-nov2026/`). With this many tries, about one "pass" could be luck at the 5% bar — raise the bar as the count grows. Count: **16**.
+**Test counter (Playbook §0):** 16 strategy families tested 11/21–11/23 (report folder `backtest/research-nov2026/`). With this many tries, about one "pass" could be luck at the 5% bar — raise the bar as the count grows. Count: **20** (+4 SPY timing rules, 12/19).
 
 Status: ✅ supported by a test · ❌ test says it hurts (removed or to remove) · 🟡 tested, not proven · ⬜ untested · ⚪ no evidence either way / ≈ SPY · ℹ️ information only (no instruction)
 
@@ -46,6 +46,7 @@ Status: ✅ supported by a test · ❌ test says it hurts (removed or to remove)
 | --- | --- | --- |
 | SPY buy-and-hold (the bar to beat) | in every report | S&P version ≈ SPY; all-US trails it (Round 8 s1) |
 | Pure momentum ranking (strongest stocks, rebalanced monthly) | ❌ | `research-nov2026/momentum/momentum-latest.md` (11/21): far behind SPY in both periods |
+| SPY timing (10-month avg, 200-day avg, absolute momentum, Signal Desk gate on SPY) | ❌ | `spy-timing-latest.md` (12/19): crashes much smaller (2008: −4% to −35% vs −55%) but 2–7 pts a year less return in 2017–25 → keep idle money in SPY |
 | Core SPY + Signal Desk satellite | ⚪ ≈ SPY | `research-nov2026/coresat/coresat-latest.md` (11/22): every mix ≈ 100% SPY — safe, not better |
 | Next-version package re-tested as one system | ⚪ ≈ SPY | `research-nov2026/package/package-latest.md` (11/22): breakouts + earnings gaps ≈ SPY; breakouts dilute the gaps. 2026 holdout (earnings gaps, 20 positions) ❌ trailed SPY with 2.5× the drawdown (`research-nov2026/holdout2026/holdout2026-latest.md`) — 2026 data now used |
 
