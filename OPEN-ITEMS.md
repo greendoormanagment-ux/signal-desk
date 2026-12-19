@@ -10,13 +10,13 @@ _Last updated: 2026-12-19._
 | Item | Since | Notes |
 | --- | --- | --- |
 | Decide: make the repo private? | 11/21 | Free GitHub Pages doesn't serve private repos → the app would go offline. Options: GitHub Pro ($4/mo), or move the app to Netlify (free, private repo OK; the beta plan uses Netlify anyway). Thinking it over. |
-| Rebuild the "What's Working" tab | 12/2 | Shows 0 scans. Extensions → Apps Script → run `buildWhatsWorking`. |
 | Use stop-market (stop loss) orders, not stop-limit | 11/20 | Fidelity's stop-limit didn't fill on LLY. Check every open stop order's type and share count. |
 
 ## Claude — next sessions
 | Item | When |
 | --- | --- |
 | Research #2–7 in order: low-volatility stocks · short-term mean reversion · 60-day earnings drift · regime study · pattern-mining · adding to winners (see `backtest/research-nov2026/RESEARCH-ROADMAP.md`) | next: #2 low-volatility stocks |
+| Fix "What's Working" averages before Jan 29: rebuilt 12/19, but one RELI row (reverse split, +20,832% in 5 days) poisons every average. Make `buildWhatsWorking` skip moves over ±100% (split errors) and show medians | before **Jan 29** |
 | Keep the test counter in the rule register; raise the bar as it grows | every test |
 | Upload the Nov 21–23 test scripts (`run_*.py`) to the repo, without the contact e-mail | when convenient |
 
