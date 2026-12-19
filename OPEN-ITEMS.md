@@ -4,12 +4,13 @@
 
 **Rules for every Claude session:** (1) open this file first, then `PLAYBOOK.md` §15 and `backtest/rule-register.md`; (2) at the end of the session, update this file: tick what's done, add anything new with a date; (3) if this file can't be uploaded (Mac off, GitHub signed out), say so plainly and put the update on the calendar.
 
-_Last updated: 2026-12-02 (mid-point check)._
+_Last updated: 2026-12-19._
 
 ## Waiting on Tony
 | Item | Since | Notes |
 | --- | --- | --- |
 | Decide: make the repo private? | 11/21 | Free GitHub Pages doesn't serve private repos → the app would go offline. Options: GitHub Pro ($4/mo), or move the app to Netlify (free, private repo OK; the beta plan uses Netlify anyway). Thinking it over. |
+| Close the TGT paper trade in Trades (row #8) | 12/19 | Position Review said SELL ALL on 12/12 at $164.30 (stop $165.31 hit). Row is still Open. Exit at the stop ≈ +0.83R. |
 | Fidelity: is a 0.001-share LLY sliver still there? | 12/2 | Trades row #1 shows it open. If it's there, sell it; then close the row. |
 | Rebuild the "What's Working" tab | 12/2 | Shows 0 scans. Extensions → Apps Script → run `buildWhatsWorking`. |
 | Use stop-market (stop loss) orders, not stop-limit | 11/20 | Fidelity's stop-limit didn't fill on LLY. Check every open stop order's type and share count. |
@@ -35,6 +36,6 @@ _Last updated: 2026-12-02 (mid-point check)._
 
 ## Done (recent)
 - 12/02: mid-point check (`backtest/live-test-midpoint.md`) · this file created.
-- 12/16: Nov 21–23 reports, mid-point check and this file uploaded to GitHub (`backtest/research-nov2026/`). The 12/2 rule register + Playbook edits were never saved; they are redone separately.
+- 12/16: Nov 21–23 reports, mid-point check and this file uploaded to GitHub (`backtest/research-nov2026/`). The 12/2 rule register + Playbook edits were redone and uploaded 12/19.
 - Fix List statuses F27, F70, F72, F80, F97: already filled in the sheet (checked 12/2).
 - 11/20: LLY closed in both accounts by the stop (+1.70R / +2.11R on the second halves).
