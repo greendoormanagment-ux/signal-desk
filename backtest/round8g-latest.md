@@ -57,7 +57,7 @@ The locked rule needs both stops to agree. They don't, so the overall verdict is
 | Original | 2017–25 | 21.5 / 21.3 | 38.9 / 25.9 | −57.5 / −63.9 | 43.9 / 31.6 |
 
 ## What it means
-- **Halving the size does not fix the slot problem.** A half-size trade still takes a whole slot. In G2 roughly 70–75% of all buys were PRESSURE buys, and UPTREND buys fell by more than half.
+- **Halving the size does not fix the slot problem.** A half-size trade still takes a whole slot. In G2 about 70–76% of all buys were PRESSURE buys, and UPTREND buys fell by more than half.
 - **PRESSURE trades are weaker than UPTREND trades in all four comparisons.** With the live stop their average is not clearly above zero.
 - **With the original stop (the leading candidate for Jan 29) it did not help:** flat in 2005–16 and 3.7 points a year worse in 2017–25.
 - **The gaps under the live stop (+0.2 and +0.5 points) are much smaller than the spread between random orders,** so they are not evidence of a gain.
