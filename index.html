@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Signal Desk v2.16.6</title>
+<title>Signal Desk v2.16.7</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0C1218">
@@ -148,7 +148,7 @@ input,button{font-family:inherit}
 <div class="hd">
   <div class="mark">▮▯</div>
   <div>
-    <h1>SIGNAL DESK <span class="ver">v2.16.6<span id="verDate"></span></span></h1>
+    <h1>SIGNAL DESK <span class="ver">v2.16.7<span id="verDate"></span></span></h1>
     <div class="sub">deterministic rule engine · O'Neil / Weinstein / chandelier · live data</div>
   </div>
 </div>
@@ -427,7 +427,7 @@ const updateLogCount = () => { $("logCount").textContent = scanLog.length + " sc
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyBAcSTJWIsZE6yeIDwMIXgT-osbQXYFMbwZ0zB2NvrEV9g61N4phFHnuZAfis57NyUew/exec";
 // v2.9.5: the sheet key is no longer in this public file — it is saved on each device via the setup bar
 let SHEET_KEY = (()=>{ try { return localStorage.getItem("sd2-skey") || ""; } catch(e) { return ""; } })();
-const APP_VERSION = "v2.16.6"; // v2.16 rules · display additions: watchlist PAUSE (.1), + WATCHLIST (.2), day move $/% (.4), sector under the name (.6) · AMENDMENT 11/11 (.3): warning-sign / earnings sell-half and warning stop-raise are info only (backtest round8d)
+const APP_VERSION = "v2.16.7"; // v2.16 rules · display additions: far-pullback WATCH wording (.7), watchlist PAUSE (.1), + WATCHLIST (.2), day move $/% (.4), sector under the name (.6) · AMENDMENT 11/11 (.3): warning-sign / earnings sell-half and warning stop-raise are info only (backtest round8d)
 // v2.9.1: one shared day count for earnings (rule, log and briefing all use the same math — Fix #40)
 const daysUntil = (ymd) => Math.ceil((new Date(ymd+"T16:00:00") - new Date()) / 864e5);
 // v2.10: HOLDING HEALTH — are the original buy reasons still intact? Logged for the day-30 review and the backtest.
@@ -1340,6 +1340,7 @@ const runRuleEngine = (d, marketData, mode, entryPrice, entryDateStr, currentSto
         // v2.16: BREAKOUTS ONLY. Pullbacks lost in the backtests (Rounds 4–7) and all 12 day-30 test trades were pullbacks → info only.
         result.setupType = "PULLBACK";
         result.watch = true;
+        result.pctVsPivot = pivot ? pctVsPivot : null;   // v2.16.7: wording only — far-below-pivot pullbacks no longer say "Near pivot"
         result.checks.entry = { score:Math.round(SCORE_WEIGHTS.entry*0.5), status:"fail", detail:`Pullback to the 50-day zone ($${fmt(d.sma50 * 0.97)}–$${fmt(d.sma50 * 1.03)}) — info only since v2.16: only breakouts are BUYs${pivot?`. Buy point: a close above $${fmt(pivot)} on ≥${volNeed}× volume`:""}` };
       } else if (pivot && pctVsPivot > 5) {
         result.setupType = "EXTENDED";
@@ -1958,7 +1959,9 @@ const buildGuide = (sym, d, rule, ai, mode) => {
       if (rule.setupType==="PULLBACK") L.push(`<b>Pullbacks are info only now (v2.16).</b> Only a breakout can be a BUY. The backtests and the 30-day test both showed pullbacks losing.`);
       if (rule.setupType==="INTRADAY") L.push(`<b>Above the pivot right now — but a breakout only counts at the CLOSE.</b> The app's volume is partial during market hours: check <b>Volume</b> on Finviz, or rescan after 4 PM.`);
       L.push(`Tap <b>I PASSED</b>. Don't log a trade — a WATCH isn't a buy.`);
-      if (rule.pivot) L.push(`Set a price alert at the pivot <b>$${fmt(rule.pivot)}</b>.`);
+      const farPBsteps = rule.setupType==="PULLBACK" && typeof rule.pctVsPivot==="number" && rule.pctVsPivot < -5;   // v2.16.7
+      if (farPBsteps) L.push(`<b>Not near a buy point:</b> the price must rise <b>${((1/(1+rule.pctVsPivot/100)-1)*100).toFixed(0)}%</b> to reach the pivot $${fmt(rule.pivot)}. No alert yet — rescan when it's within 5% (above <b>$${fmt(rule.pivot*0.95)}</b>) and building a base.`);
+      else if (rule.pivot) L.push(`Set a price alert at the pivot <b>$${fmt(rule.pivot)}</b>.`);
       L.push(`Breakout = a <b>close above $${fmt(rule.pivot)}</b>${need?` on <b>${fmtVol(need)}+ shares</b>`:" on 1.4× normal volume"}. If the alert fires, rescan near the close (after 3:30 PM ET).`);
       if (rule.pivot) L.push(`Don't chase: the buy zone ends at <b>$${fmt(rule.pivot*1.05)}</b> (5% above the pivot).`);
       if (!ai) L.push(`Earnings and fundamentals aren't checked yet — they run automatically on the breakout rescan (or tap RUN AI CHECK now).`);
@@ -2092,7 +2095,10 @@ const render = (sym, d, rule, ai, mode) => {
   if (mode==="entry" && key==="SELL") { $("stamp").textContent="DON'T BUY · STAGE 4"; } // v2.16 #57: you don't own it — nothing to sell
   $("stamp").style.color=meta.color; $("stamp").style.borderColor=meta.color;
   $("ticket").style.boxShadow=`0 0 0 1px ${meta.color}55,0 0 44px ${meta.color}18`;
-  $("stampWord").textContent = (mode==="entry" && key==="SELL") ? "Downtrend — avoid" : meta.word;
+  const farPB = mode==="entry" && key==="WATCH" && rule.setupType==="PULLBACK" && typeof rule.pctVsPivot==="number" && rule.pctVsPivot < -5;   // v2.16.7
+  $("stampWord").textContent = (mode==="entry" && key==="SELL") ? "Downtrend — avoid"
+    : farPB ? `Pullback — info only. Buy point $${fmt(rule.pivot)} needs a ${((1/(1+rule.pctVsPivot/100)-1)*100).toFixed(0)}% rise; no alert needed yet`
+    : meta.word;
   // v2.1: show which kind of buy this is
   const sbadge=$("setupBadge");
   const gateOff = mode==="entry" && (rule.rating==="BUY"||rule.rating==="CHECK_FIRST") && ai?.marketStatus && ai.marketStatus!=="UPTREND";
