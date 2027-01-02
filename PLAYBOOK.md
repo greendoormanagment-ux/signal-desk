@@ -1,7 +1,7 @@
 # Signal Desk Playbook
 
 _The one page Claude reads before analyzing any stock or position for Tony. **Rules decide. Data explains. Research validates.** No guessed weights, no invented probabilities; a new signal earns a role only by proving itself on unseen data, otherwise it stays info only. **No signal earns authority until it earns it through out-of-sample evidence** — that includes RS, moving averages and footprints. A great backtest found mid-test waits for the next version; the live test is never changed._
-_Last updated: Nov 11, 2026 · app v2.16.3 · live test Nov 2, 2026 → Jan 29, 2027 (execution-discipline test) · every rule tracked in `backtest/rule-register.md`_
+_Last updated: Jan 2, 2027 · app v2.16.7 · live test Nov 2, 2026 → Jan 29, 2027 (execution-discipline test) · every rule tracked in `backtest/rule-register.md`_
 
 ## 0. How Signal Desk improves (agreed 11/11/2026 — read first)
 - **Data builds our own style.** O'Neil, Weinstein and the chandelier stop were only a starting point; no author's rules are protected. So far the data has made the system simpler than O'Neil: original stop, no selling on warning signs or before earnings, let the winners run.
@@ -227,23 +227,40 @@ Every straight take gets a row. Confidence = how sure (50% = coin flip, 80% = st
 
 | Date | Ticker | Call | Conf. | Price | Why (short) | 5d | 10d | 20d |
 |---|---|---|---|---|---|---|---|---|
-| 10/20 | KNSA | Hold into 10/27 earnings, stop unchanged | 60% | $83.02 | RS +37, ACCUMULATION footprints, pocket pivot 10/19; Q2 EPS +30%, revenue +55% | | | |
-| 10/20 | OSCR | Watch — no buy before 11/5 earnings unless it breaks out 10/21 | 65% | $33.66 | Pivot $35.01; EPS swing may not repeat (next qtr est. loss); footprints mixed | | | |
-| 10/20 | AVPT | Pass (paper only on a 10/21 breakout) | 60% | $15.23 | EPS jump likely one-time; footprints lean distribution; short interest +13% | | | |
-| 10/20 | NRIX | Pass | 70% | $26.10 | No-man's land; biggest-volume day was a post-earnings DOWN day; 9.9 days to cover | | | |
-| 10/20 | ABNB | Pass | 65% | $176.94 | EPS +4% fails the rule; weakest setup (pullback); earnings in 16 days | | | |
-| 10/21 | KNSA | Hold full into earnings (cushion +9.8% > est. move 7.9%); stop $75.76 | 65% | $83.17 | Confirmed breakout 10/20 on 2.4× volume; ACCUMULATION; 0 sell warnings except market | | | |
-| 10/21 | NVDA | No real buy (paper only) | 65% | $216.47 | Below a falling 50-day, RS flat, PRESSURE, 3rd AI-infrastructure trade + concentration with existing holdings | | | |
-| 10/23 | KNSA | Trim half before 10/27 pre-market earnings (sell by Mon 10/26 close) unless price rebuilds the cushion | 70% | $79.00 | Cushion ≈ +4.3% vs thinkorswim market-maker move ±$6.11 (7.7%); stop $75.76 is only 4% away → a normal earnings gap down goes through it | | | |
-| 10/29 | MEDP | Watch — buy (paper while the gate isn't UPTREND) only on a close above $684.52 on ≥ 1.4× volume; pass on a close below ~$645 on volume | 60% | ~$674 | 1.5% under 52-week high, EPS +25% passes, earnings just out (no block); but revenue only +8.5%, 10/22 heavy-volume reversal off the high, market CORRECTION | | | |
-| 10/29 | MRVL | Keep the stop — let it sell at the open (gap down through the $228.30 stop on the Lumentum deal report); no pulling the stop | 60% | ~$223 pre-market | §8 rule: gap through the stop = sell at the open; deal size (~$80B vs $3.9B cash) means dilution/debt risk could get worse when terms come out; real buy made while the gate read PRESSURE (paper-only rule) | | | |
-| 10/29 | AMZN | Sell at least half before today's close (earnings after the bell); keep $243.58 stop on the rest | 70% | ~$243.80 | At a loss (−6%) going into earnings, $0.22 above the stop → a normal gap down fills well past it (§8: no full position through a report at a loss) | | | |
-| 10/29 | LLY ×2 | Hold through the earnings gap up; raise both stops to $1,287 (A2 +2R trail = high ~$1,408 − 3× ATR $40) | 70% | ~$1,374 | Earnings-day gap up = §8 hold; +2.2R reached; Kids account stop was still at $1,095 (never moved to breakeven) | | | |
-| 10/30 | BRZE | Pass — no buy even on a breakout above $45.95 | 70% | $45.80 | GAAP loss fails the EPS rule; 48% above the 50-day, RSI 84 after a 13× volume day; market PRESSURE | | | |
-| 11/06 | LLY (T4k) | Follow v2.16 ACTION: sell 4 of 8.465 shares at the Mon 11/9 open; stop on the rest to $1,333.20; run the same review on the Kids row | 60% | $1,354.00 | 3 warning signs: worst day of the move (−3.8% on 1.9× volume, 11/5), distribution cluster, market CORRECTION; +14.6% from entry banked on half; footprints still ACCUMULATION | | | |
-| 11/07 | BRK (core) | Hold — core rules: business story intact after Q3; sell only on a weekly close below a falling 200-day line or if the story breaks; keep at or under 10% of the account | 70% | Class A ~$878K | Operating EPS −5% but beat estimates; $9.6B buybacks then paused near prior highs (management sees fair value); $377B cash; watch Geico | | | |
-| 11/10 | SN | No buy (real or paper) while the gate reads CORRECTION; rescan when the gate turns UPTREND and buy only on a breakout BUY | 70% | — | App: score 80 but DON'T BUY (market CORRECTION hard gate); score has no proven edge (day-30: corr 0.06); the one real buy against the gate (MRVL) was the costliest loss | | | |
-| 11/11 | LLY (T4k, Kids) | Skip the optional +20% TAKE SOME PROFIT; hold the remaining shares, stop stays $1,333.20 | 65% | $1,437.85 | Already sold half 11/09; +20% scale-out is untested (Nov 23) and every trim tested so far lowered results (round8d); footprints ACCUMULATION, trend intact, RS +24.9 | | | |
+| 10/20 | KNSA | Hold into 10/27 earnings, stop unchanged | 60% | $83.02 | RS +37, ACCUMULATION footprints, pocket pivot 10/19; Q2 EPS +30%, revenue +55% | ✅ +7.4 | ✅ +14.3 | ✅ +19.3 |
+| 10/20 | OSCR | Watch — no buy before 11/5 earnings unless it breaks out 10/21 | 65% | $33.66 | Pivot $35.01; EPS swing may not repeat (next qtr est. loss); footprints mixed | ✅ -6.9 | ✅ -1.8 | ✅ -6.6 |
+| 10/20 | AVPT | Pass (paper only on a 10/21 breakout) | 60% | $15.23 | EPS jump likely one-time; footprints lean distribution; short interest +13% | ❌ +8.0 | ❌ +9.9 | ❌ +8.4 |
+| 10/20 | NRIX | Pass | 70% | $26.10 | No-man's land; biggest-volume day was a post-earnings DOWN day; 9.9 days to cover | ❌ +2.2 | ❌ +0.8 | ✅ -40.7 |
+| 10/20 | ABNB | Pass | 65% | $176.94 | EPS +4% fails the rule; weakest setup (pullback); earnings in 16 days | ✅ -4.7 | ✅ -3.7 | ❌ +7.0 |
+| 10/21 | KNSA | Hold full into earnings (cushion +9.8% > est. move 7.9%); stop $75.76 | 65% | $83.17 | Confirmed breakout 10/20 on 2.4× volume; ACCUMULATION; 0 sell warnings except market | ✅ +7.2 | ✅ +14.1 | ✅ +19.1 |
+| 10/21 | NVDA | No real buy (paper only) | 65% | $216.47 | Below a falling 50-day, RS flat, PRESSURE, 3rd AI-infrastructure trade + concentration with existing holdings | ❌ +0.6 | ✅ -2.6 | ✅ -23.4 |
+| 10/23 | KNSA | Trim half before 10/27 pre-market earnings (sell by Mon 10/26 close) unless price rebuilds the cushion | 70% | $79.00 | Cushion ≈ +4.3% vs thinkorswim market-maker move ±$6.11 (7.7%); stop $75.76 is only 4% away → a normal earnings gap down goes through it | ❌ +17.3 | ❌ +22.1 | ❌ +28.1 |
+| 10/29 | MEDP | Watch — buy (paper while the gate isn't UPTREND) only on a close above $684.52 on ≥ 1.4× volume; pass on a close below ~$645 on volume | 60% | ~$674 | 1.5% under 52-week high, EPS +25% passes, earnings just out (no block); but revenue only +8.5%, 10/22 heavy-volume reversal off the high, market CORRECTION | ✅ -1.1 | ✅ -1.0 | ✅ -5.1 |
+| 10/29 | MRVL | Keep the stop — let it sell at the open (gap down through the $228.30 stop on the Lumentum deal report); no pulling the stop | 60% | ~$223 pre-market | §8 rule: gap through the stop = sell at the open; deal size (~$80B vs $3.9B cash) means dilution/debt risk could get worse when terms come out; real buy made while the gate read PRESSURE (paper-only rule) | ✅ -35.4 | ✅ -24.7 | ✅ -31.6 |
+| 10/29 | AMZN | Sell at least half before today's close (earnings after the bell); keep $243.58 stop on the rest | 70% | ~$243.80 | At a loss (−6%) going into earnings, $0.22 above the stop → a normal gap down fills well past it (§8: no full position through a report at a loss) | ❌ +11.5 | ❌ +11.3 | ❌ +9.6 |
+| 10/29 | LLY ×2 | Hold through the earnings gap up; raise both stops to $1,287 (A2 +2R trail = high ~$1,408 − 3× ATR $40) | 70% | ~$1,374 | Earnings-day gap up = §8 hold; +2.2R reached; Kids account stop was still at $1,095 (never moved to breakeven) | ✅ +4.1 | ✅ +5.5 | ✅ +6.7 |
+| 10/30 | BRZE | Pass — no buy even on a breakout above $45.95 | 70% | $45.80 | GAAP loss fails the EPS rule; 48% above the 50-day, RSI 84 after a 13× volume day; market PRESSURE | ❌ +4.7 | ❌ +3.4 | ❌ +6.9 |
+| 11/06 | LLY (T4k) | Follow v2.16 ACTION: sell 4 of 8.465 shares at the Mon 11/9 open; stop on the rest to $1,333.20; run the same review on the Kids row | 60% | $1,354.00 | 3 warning signs: worst day of the move (−3.8% on 1.9× volume, 11/5), distribution cluster, market CORRECTION; +14.6% from entry banked on half; footprints still ACCUMULATION | ❌ +4.0 | ❌ +5.7 | ❌ +7.4 |
+| 11/07 | BRK (core) | Hold — core rules: business story intact after Q3; sell only on a weekly close below a falling 200-day line or if the story breaks; keep at or under 10% of the account | 70% | Class A ~$878K | Operating EPS −5% but beat estimates; $9.6B buybacks then paused near prior highs (management sees fair value); $377B cash; watch Geico | ✅ +1.3 | ✅ +6.0 | ✅ +2.9 |
+| 11/10 | SN | No buy (real or paper) while the gate reads CORRECTION; rescan when the gate turns UPTREND and buy only on a breakout BUY | 70% | — | App: score 80 but DON'T BUY (market CORRECTION hard gate); score has no proven edge (day-30: corr 0.06); the one real buy against the gate (MRVL) was the costliest loss | ✅ -0.5 | ❌ +5.2 | ❌ +13.3 |
+| 11/11 | LLY (T4k, Kids) | Skip the optional +20% TAKE SOME PROFIT; hold the remaining shares, stop stays $1,333.20 | 65% | $1,437.85 | Already sold half 11/09; +20% scale-out is untested (Nov 23) and every trim tested so far lowered results (round8d); footprints ACCUMULATION, trend intact, RS +24.9 | ✅ +0.1 | ✅ +2.5 | ✅ +2.7 |
+| 12/26 | AMD | Pass | 70% | $481.10 | Made in chat 12/26, logged late; the reason was not written down here | due 1/4 | due 1/11 | due 1/26 |
+
+**Graded 1/2/2027 (17 calls; ✅ right, ❌ wrong; the number is the stock's return minus SPY's, in points):**
+
+| Confidence | Calls | 5d | 10d | 20d |
+|---|---|---|---|---|
+| 60% | 5 | 3 | 3 | 3 |
+| 65% | 5 | 4 | 5 | 4 |
+| **70%** | 7 | **3** | **2** | **3** |
+| All | 17 | 10 | 10 | 10 |
+
+- **The 70% calls missed the goal:** right 43% / 29% / 43% of the time (5 / 10 / 20 days), worse than the 60% and 65% calls.
+- **Holds:** 5 of 5 right at every window. **Pass, watch, trim or sell:** 5 of 12 at every window.
+- **Small sample:** KNSA and LLY count three times each, over overlapping dates. Don't change a rule on this.
+- **How graded:** logged price vs the close 5 / 10 / 20 trading days later, minus SPY, price only. The Watch rows (OSCR, MEDP) count as passes because neither triggered. MRVL "keep the stop, let it sell" counts as a sell. BRK (Class B) and SN start from the 11/6 and 11/10 closes.
+- **BRZE was a buyout stock:** Salesforce had agreed to pay $47.50 a share in cash. The 10/30 "Why" cell missed that, so its grades mostly show SPY moving.
+- **AMD (12/26)** is not counted yet: due 1/4, 1/11 and 1/26.
 
 ## 14. Open questions for the next reviews (mid-point ~Dec 1 · full review ~Jan 29)
 - **Answered at day 30:** pullbacks vs breakouts (pullbacks → info only), UPTREND vs PRESSURE (gate kept, now guarded), the 100-point score (no predictive power → replace after Round 8), buy-back after a stop-out (no — Round 6).
