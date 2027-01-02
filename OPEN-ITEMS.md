@@ -16,7 +16,6 @@ _Last updated: 2027-01-02._
 | Item | When |
 | --- | --- |
 | Research #2–7 in order: low-volatility stocks · short-term mean reversion · 60-day earnings drift · regime study · pattern-mining · adding to winners (see `backtest/research-nov2026/RESEARCH-ROADMAP.md`) | next: #2 low-volatility stocks |
-| "What's Working" stops at Scans row 1000 (Oct 29), so none of the 1,126 entry scans since Nov 2 (the live test) are counted. `buildWhatsWorking` has `N = 1000`. Decide how to add them (found 1/2; about 1,300 more rows of Google price lookups, so check the sheet doesn't slow down) | before **Jan 29** |
 | Run the half-size in PRESSURE test (rules locked 1/2: `backtest/pressure-half-size-preregistration.md`; test 21). Needs the EODHD data on Tony's Mac | before **Jan 29** |
 | Grade the AMD 12/26 call in Playbook §13 | 1/4, 1/11, 1/26 |
 | Keep the test counter in the rule register; raise the bar as it grows | every test |
@@ -35,6 +34,7 @@ _Last updated: 2027-01-02._
 
 ## Done (recent)
 - 1/2: "What's Working" averages fixed in the sheet script and rebuilt: shows medians, and skips split price errors (any 5/10/20-day move over +100% or under -75%). Skipped: RELI, and SNDK (8-for-1 split, showed a false -87%). Reporting only.
+- 1/2: "What's Working" had stopped at Scans row 1000 (Oct 29). Added a second table for the live test (scans since Nov 2), read down to row 3500. October table unchanged. Re-run `buildWhatsWorking` only if the layout or formulas change; the numbers update on their own.
 - 1/2: app v2.16.7 uploaded (display only: pullbacks more than 5% below the pivot no longer say "Near pivot") · 17 scorecard calls graded in Playbook §13 (10 of 17 right at each window; the 70% calls were right only 43% / 29% / 43%) · half-size PRESSURE rules locked.
 - 12/02: mid-point check (`backtest/live-test-midpoint.md`) · this file created.
 - 12/19: research #1 SPY timing — ❌ all four rules cut crashes but lose 2–7 pts a year (`backtest/spy-timing-latest.md`); counter 20. TGT paper trade closed at the stop (+0.83R).
