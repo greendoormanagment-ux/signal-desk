@@ -4,7 +4,7 @@
 
 **Open first:** `OPEN-ITEMS.md` (the one to-do list). **Review checklist:** every session and review (Nov 16, 23, 30 · Dec 1 · Jan 29) starts by opening this table. Any ⬜ row without a date gets one; nothing stays unscheduled. New fixes from reviews are added here the same day.
 
-**Test counter (Playbook §0):** 16 strategy families tested 11/21–11/23 (report folder `backtest/research-nov2026/`). With this many tries, about one "pass" could be luck at the 5% bar — raise the bar as the count grows. Count: **20** (+4 SPY timing rules, 12/19).
+**Test counter (Playbook §0):** 16 strategy families tested 11/21–11/23 (report folder `backtest/research-nov2026/`). With this many tries, about one "pass" could be luck at the 5% bar — raise the bar as the count grows. Count: **21** (+4 SPY timing rules, 12/19; +1 half size in PRESSURE, 1/2/2027).
 
 Status: ✅ supported by a test · ❌ test says it hurts (removed or to remove) · 🟡 tested, not proven · ⬜ untested · ⚪ no evidence either way / ≈ SPY · ℹ️ information only (no instruction)
 
@@ -17,7 +17,7 @@ Status: ✅ supported by a test · ❌ test says it hurts (removed or to remove)
 | Market gate: no buys in CORRECTION | ✅ | `research-nov2026/gate/gate-latest.md` (11/22): with no gate, returns fall 4–5 pts a year and drawdowns deepen — the gate earns its place |
 | Market gate DEFINITION (SPY + QQQ vs their 50-day lines, 5+ distribution days in 25 sessions, 5% expiry, both indexes must agree) | ✅ | `research-nov2026/gate/gate-latest.md` (11/22): beat stricter, no-gate, SPY 200-day and SPY 21-day versions; buying resumes ~9 days after a low, and idle money in SPY rides the rebound. "Bottom leaders" after a crash ❌ (they lagged) |
 | Real money only in UPTREND (PRESSURE = paper only) | 🟡 | `round8e-latest.md` (11/11): UPTREND-only had the higher return in all 4 comparisons (+0.7 to +4.1 pts/yr); drawdowns mixed → inconclusive by the pre-registered bar; rule stays |
-| Half size (0.5% risk) in PRESSURE | ⬜ | `pressure-half-size-preregistration.md` (locked 1/2/2027; will be test 21) → run before **Jan 29** |
+| Half size (0.5% risk) in PRESSURE | 🟡 | `round8g-latest.md` (1/2/2027): inconclusive by the pre-registered bar → UPTREND-only stays. Live stop +0.2 / +0.5 pts/yr (bar was +1.0), drawdown 9 pts deeper in 2005–16; original stop −0.1 / −3.7 pts/yr. PRESSURE trades crowd out better UPTREND ones |
 | EPS growth ≥ 25% (hard block) | 🟡 | `round8f-latest.md` (11/16): pass and fail trades earn the same R. Quality tests (11/22): EPS growth as an ingredient −0.17%/month, no edge → **Jan 29**: information only |
 | No buys within 14 days of earnings | 🟡 | `round8f-latest.md` (11/16): no difference inside vs outside the window (7 / 14 / 21 days) → next version: candidate for information only |
 | 24-hour rule (rescan tomorrow, then buy) | 🟡 / ❌ | `round8f-latest.md` (11/16): same R per trade, lower portfolio return in all 4 comparisons; HURTS with the original stop → next version: optional, drop if the original stop is adopted |

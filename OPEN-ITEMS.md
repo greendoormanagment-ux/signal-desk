@@ -16,7 +16,6 @@ _Last updated: 2027-01-02._
 | Item | When |
 | --- | --- |
 | Research #2–7 in order: low-volatility stocks · short-term mean reversion · 60-day earnings drift · regime study · pattern-mining · adding to winners (see `backtest/research-nov2026/RESEARCH-ROADMAP.md`) | next: #2 low-volatility stocks |
-| Run the half-size in PRESSURE test (rules locked 1/2: `backtest/pressure-half-size-preregistration.md`; test 21). Needs the EODHD data on Tony's Mac | before **Jan 29** |
 | Grade the AMD 12/26 call in Playbook §13 | 1/4, 1/11, 1/26 |
 | Keep the test counter in the rule register; raise the bar as it grows | every test |
 | Upload the Nov 21–23 test scripts (`run_*.py`) to the repo, without the contact e-mail | when convenient |
@@ -33,6 +32,7 @@ _Last updated: 2027-01-02._
 9. Then: build → new live test → 3-person private beta (Netlify, keys server-side).
 
 ## Done (recent)
+- 1/2: half size in PRESSURE tested (test 21) — 🟡 inconclusive, so the live rule stays: real money in UPTREND only (`backtest/round8g-latest.md`).
 - 1/2: "What's Working" averages fixed in the sheet script and rebuilt: shows medians, and skips split price errors (any 5/10/20-day move over +100% or under -75%). Skipped: RELI, and SNDK (8-for-1 split, showed a false -87%). Reporting only.
 - 1/2: "What's Working" had stopped at Scans row 1000 (Oct 29). Added a second table for the live test (scans since Nov 2), read down to row 3500. October table unchanged. Re-run `buildWhatsWorking` only if the layout or formulas change; the numbers update on their own.
 - 1/2: app v2.16.7 uploaded (display only: pullbacks more than 5% below the pivot no longer say "Near pivot") · 17 scorecard calls graded in Playbook §13 (10 of 17 right at each window; the 70% calls were right only 43% / 29% / 43%) · half-size PRESSURE rules locked.
