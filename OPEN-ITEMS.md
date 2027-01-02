@@ -4,7 +4,7 @@
 
 **Rules for every Claude session:** (1) open this file first, then `PLAYBOOK.md` §15 and `backtest/rule-register.md`; (2) at the end of the session, update this file: tick what's done, add anything new with a date; (3) if this file can't be uploaded (Mac off, GitHub signed out), say so plainly and put the update on the calendar.
 
-_Last updated: 2026-12-19._
+_Last updated: 2027-01-02._
 
 ## Waiting on Tony
 | Item | Since | Notes |
@@ -17,6 +17,8 @@ _Last updated: 2026-12-19._
 | --- | --- |
 | Research #2–7 in order: low-volatility stocks · short-term mean reversion · 60-day earnings drift · regime study · pattern-mining · adding to winners (see `backtest/research-nov2026/RESEARCH-ROADMAP.md`) | next: #2 low-volatility stocks |
 | Fix "What's Working" averages before Jan 29: rebuilt 12/19, but one RELI row (reverse split, +20,832% in 5 days) poisons every average. Make `buildWhatsWorking` skip moves over ±100% (split errors) and show medians | before **Jan 29** |
+| Run the half-size in PRESSURE test (rules locked 1/2: `backtest/pressure-half-size-preregistration.md`; test 21). Needs the EODHD data on Tony's Mac | before **Jan 29** |
+| Grade the AMD 12/26 call in Playbook §13 | 1/4, 1/11, 1/26 |
 | Keep the test counter in the rule register; raise the bar as it grows | every test |
 | Upload the Nov 21–23 test scripts (`run_*.py`) to the repo, without the contact e-mail | when convenient |
 
@@ -32,6 +34,7 @@ _Last updated: 2026-12-19._
 9. Then: build → new live test → 3-person private beta (Netlify, keys server-side).
 
 ## Done (recent)
+- 1/2: app v2.16.7 uploaded (display only: pullbacks more than 5% below the pivot no longer say "Near pivot") · 17 scorecard calls graded in Playbook §13 (10 of 17 right at each window; the 70% calls were right only 43% / 29% / 43%) · half-size PRESSURE rules locked.
 - 12/02: mid-point check (`backtest/live-test-midpoint.md`) · this file created.
 - 12/19: research #1 SPY timing — ❌ all four rules cut crashes but lose 2–7 pts a year (`backtest/spy-timing-latest.md`); counter 20. TGT paper trade closed at the stop (+0.83R).
 - 12/16: Nov 21–23 reports, mid-point check and this file uploaded to GitHub (`backtest/research-nov2026/`). The 12/2 rule register + Playbook edits were redone and uploaded 12/19.
