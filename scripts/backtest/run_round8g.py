@@ -2,17 +2,19 @@
 G1 = buys in UPTREND only, 1% risk (live rule) · G2 = the same plus PRESSURE buys at 0.5% risk. Gate read at the signal-day close.
 Same setup as run_round8e.py. Every price series is cut at 2025-12-31 before anything is computed, so 2026 stays sealed
 (trades still open then are valued at the last 2025 close).
-Usage: python run_round8g.py UNIVERSE_PKL OUT_DIR
+Reads the same files as prep_universe.py, one stock at a time, so it fits in 3 GB of memory and can stop and resume.
+Usage: python run_round8g.py DATA_DIR WORK_DIR OUT_DIR [SECONDS]   (repeat until it prints OVERALL)
+DATA_DIR = prices/, etfs/ as in prep_universe.py · WORK_DIR = scratch, holds licensed prices: never commit it.
 """
-import datetime as dt, json, os, pickle, random, sys, time
+import datetime as dt, json, multiprocessing as mp, os, pickle, random, sys, time
 import numpy as np, pandas as pd
-import engine as E
+import data_clean as DC, engine as E
 from run_round8a import COST, TUNE, JUDGE, extra_cost, eq_stats, regimes
 from run_round8b import ols_cluster
 
 STOPS = {"A2 trail (live)": "A2", "original stop": "fixed"}
 PERIODS = (("dev", TUNE), ("val", JUDGE))
-SEEDS, MAX_POS, LAST = 10, 10, JUDGE[1]
+SEEDS, MAX_POS, LAST, PARTS = 10, 10, JUDGE[1], 80
 ADOPT, KEEP, INC = "ADOPT G2", "KEEP G1", "INCONCLUSIVE"
 
 
@@ -60,18 +62,41 @@ def crowding(trades, taken, cal, a, b, seed):
             "taken": len(taken), "taken_pressure": sum(t["market"] == "PRESSURE" for t in taken)}
 
 
-def main(pkl, out):
-    t0 = time.time(); os.makedirs(out, exist_ok=True)
-    U = pickle.load(open(pkl, "rb")); prices = {s: cut(d) for s, d in U["prices"].items()}; etf = {s: cut(d) for s, d in U["etf"].items()}
-    prices = {s: d for s, d in prices.items() if len(d) >= 300}; del U
-    spy, qqq = etf["SPY"], etf["QQQ"]; cal = list(spy.date)
-    spy_c = spy.set_index("date").c; rsp_c = etf["RSP"].set_index("date").c
-    idle = (dict(zip(spy.date, spy.o)), dict(zip(spy.date, spy.c)))
-    mkt = E.market_status(spy, qqq); live = mkt["live"]; spy_close = dict(zip(spy.date, spy.c)); reg = regimes(spy)
-    half = lambda d: 0.5 if live.get(d) == "PRESSURE" else 1.0
-    print(f"{len(prices)} stocks, {min(d.date.iat[0] for d in prices.values())} to {max(d.date.iat[-1] for d in prices.values())}", flush=True)
-    TR = {(g, s): [] for g in ("G1", "G2") for s in STOPS}
-    for n_s, (sym, df) in enumerate(prices.items()):
+def load(path):
+    df = pd.read_csv(path)
+    for k in ("o", "h", "l", "c", "v"):
+        df[k] = df[k].astype(float)
+    return df
+
+
+def market(data):
+    etf = {s: cut(load(f"{data}/etfs/{s}.csv.gz").sort_values("date")) for s in ("SPY", "QQQ", "RSP")}
+    return etf, E.market_status(etf["SPY"], etf["QQQ"])
+
+
+def tradable(data, f):
+    """The prep_universe.py filter and repair for one file. None = not in the universe."""
+    df = load(f"{data}/prices/{f}")
+    df = df[(df.c > 0) & (df.h >= df.l)].drop_duplicates("date").sort_values("date").reset_index(drop=True)
+    if len(df) < 300:
+        return None
+    dv = (df.v.rolling(50, min_periods=50).mean().shift(1) * df.c) / 1e6
+    if not ((df.c >= 5) & (dv >= 20) & (df.date >= "2004-01-01")).any():
+        return None
+    return DC.clean_all({f[:-7]: df})[0].get(f[:-7])
+
+
+def part(job):
+    """Signals and trades for one slice of the stocks, saved to WORK_DIR."""
+    data, work, files, n = job
+    etf, mkt = market(data); spy_close = dict(zip(etf["SPY"].date, etf["SPY"].c)); res = []
+    for f in files:
+        df = tradable(data, f)
+        if df is None:
+            continue
+        sym = f[:-7]; df = cut(df); TR = {(g, s): [] for g in ("G1", "G2") for s in STOPS}
+        if len(df) < 300:
+            res.append((sym, None, TR)); continue
         ind = E.indicators(df)
         dv = (df.v.rolling(50, min_periods=50).mean().shift(1) * df.c / 1e6).to_numpy()
         elig = (df.c.to_numpy() >= 5) & (np.nan_to_num(dv) >= 20) & (np.arange(len(df)) >= 252)
@@ -92,9 +117,41 @@ def main(pkl, out):
                     t["Rn"] = ((t["exit"] * (1 - COST)) - t["entry"] * (1 + COST)) / per
                     TR[(g, sn)].append(t)
         E._PIT.pop(sym, None)
-        if n_s % 1000 == 0:
-            print(f"  {n_s} stocks ({time.time()-t0:.0f}s)", flush=True)
-    closes = {s: prices[s].set_index("date").c.to_dict() for s in prices}
+        res.append((sym, df.set_index("date").c.reindex(etf["SPY"].date).to_numpy() if any(TR.values()) else None, TR))
+    tmp = f"{work}/part{n:03d}.tmp"
+    pickle.dump(res, open(tmp, "wb")); os.replace(tmp, tmp[:-4] + ".pkl")
+    return n
+
+
+class Closes:
+    """Closes of one stock on the SPY calendar, with the .get(date, default) that E.portfolio calls."""
+    def __init__(self, a, idx):
+        self.a, self.idx = a, idx
+
+    def get(self, d, default=None):
+        v = self.a[self.idx[d]]
+        return default if v != v else v
+
+
+def main(data, work, out, secs="1e9"):
+    t0 = time.time(); os.makedirs(out, exist_ok=True); os.makedirs(work, exist_ok=True)
+    files = sorted(f for f in os.listdir(f"{data}/prices") if f.endswith(".csv.gz"))
+    todo = [(data, work, files[n::PARTS], n) for n in range(PARTS) if not os.path.exists(f"{work}/part{n:03d}.pkl")]
+    with mp.Pool(4) as pool:
+        it = pool.imap_unordered(part, todo)
+        for k in range(len(todo)):
+            try:
+                it.next(max(1, float(secs) - (time.time() - t0)))
+            except mp.TimeoutError:
+                pool.terminate(); print(f"{len(todo) - k} of {PARTS} parts left"); return
+    etf, mkt = market(data); spy = etf["SPY"]; cal = list(spy.date); idx = {d: i for i, d in enumerate(cal)}
+    spy_c = spy.set_index("date").c; rsp_c = etf["RSP"].set_index("date").c
+    idle = (dict(zip(spy.date, spy.o)), dict(zip(spy.date, spy.c)))
+    live = mkt["live"]; reg = regimes(spy); half = lambda d: 0.5 if live.get(d) == "PRESSURE" else 1.0
+    got = sorted((x for n in range(PARTS) for x in pickle.load(open(f"{work}/part{n:03d}.pkl", "rb"))), key=lambda x: x[0] + ".csv.gz")
+    prices = [x[0] for x in got]; closes = {s: Closes(a, idx) for s, a, _ in got if a is not None}
+    TR = {(g, s): [t for _, _, tr in got for t in tr[(g, s)]] for g in ("G1", "G2") for s in STOPS}
+    print(f"{len(prices)} stocks from {len(files)} files, {cal[0]} to {cal[-1]} ({time.time()-t0:.0f}s)", flush=True)
 
     def mean_ci(tr):
         if len(tr) < 30:
@@ -143,4 +200,4 @@ def main(pkl, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:5])
